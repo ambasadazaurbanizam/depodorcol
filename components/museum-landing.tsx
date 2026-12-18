@@ -194,7 +194,8 @@ export function MuseumLanding({ initialLocale = 'en' }: { initialLocale?: Public
               </a>
             </article>
 
-            <article className="feature-story-card feature-story-card-atlas" aria-label={locale === 'sr' ? 'Istorijski atlas u pripremi' : 'Historical atlas in progress'}>
+            <article className="feature-story-card feature-story-card-atlas" aria-label={locale === 'sr' ? 'Interaktivni istorijski atlas' : 'Interactive historical atlas'}>
+              <a href={`/atlas?lang=${locale}`}>
               <div className="feature-story-media feature-map-pair">
                 <figure>
                   <img
@@ -218,13 +219,15 @@ export function MuseumLanding({ initialLocale = 'en' }: { initialLocale?: Public
                 </figure>
               </div>
               <div className="feature-story-content">
-                <p className="feature-story-kicker">{locale === 'sr' ? 'Istorijski atlas · U pripremi' : 'Historical atlas · In progress'}</p>
-                <h3>{locale === 'sr' ? 'Beograd na šinama, 1892–1976' : 'Belgrade on the tracks, 1892–1976'}</h3>
+                <p className="feature-story-kicker">{locale === 'sr' ? 'Interaktivni atlas' : 'Interactive atlas'}</p>
+                <h3>{locale === 'sr' ? 'Beograd na šinama' : 'Belgrade on the tracks'}</h3>
                 <p>{locale === 'sr'
-                  ? 'Sedam istorijskih šema otkriva kako se mreža širila sa gradom. Pripremamo njihovo pažljivo prenošenje na savremenu mapu.'
-                  : 'Seven historical diagrams reveal how the network expanded with the city. We are preparing a carefully researched modern map.'}</p>
+                  ? 'Pogledajte kako se tramvajska i trolejbuska mreža menjala kroz vreme. Istražite godine, trase i planirane deonice na interaktivnoj mapi.'
+                  : 'Explore how tram and trolleybus networks changed over time. Compare years, routes and proposed sections on an interactive map.'}</p>
+                <span className="feature-story-action">{locale === 'sr' ? 'Istražite mapu' : 'Explore the map'} <Arrow /></span>
                 <small className="feature-story-source">{locale === 'sr' ? 'Izvor: GSP Beograd, 85 godina javnog gradskog saobraćaja (1977).' : 'Source: GSP Beograd, 85 years of public transport (1977).'}</small>
               </div>
+              </a>
             </article>
           </div>
         </section>

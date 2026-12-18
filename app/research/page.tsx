@@ -36,6 +36,18 @@ export default async function Page({
           'Три юбилейные книги, десять первых записей и открытые вопросы об истории депо.',
         )}
       </p>
+      <p>
+        <strong>
+          <a href={museumUrl('/atlas', locale)}>
+            {text(
+              locale,
+              'Istražite interaktivni istorijski atlas tramvajskih i trolejbuskih linija',
+              'Explore the interactive historical atlas of tram and trolleybus routes',
+              'Исследовать интерактивный исторический атлас трамвайных и троллейбусных маршрутов',
+            )}{' '}↗
+          </a>
+        </strong>
+      </p>
       <section
         className="research-grid"
         aria-label={text(
