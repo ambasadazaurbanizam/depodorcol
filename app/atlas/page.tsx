@@ -3,17 +3,33 @@ import { MuseumFrame } from '@/components/museum-research';
 import { museumLocale, text } from '@/lib/museum-research';
 import './atlas.css';
 
-export const metadata: Metadata = {
-  title: 'Istorijski atlas tramvaja i trolejbusa Beograda | Depo Dorćol',
-  description: 'Interaktivna istorijska mapa tramvajske i trolejbuske mreže Beograda kroz vreme.',
-  robots: { index: false, follow: true }, // Historical alignment and source review are ongoing.
-};
+type Props = { searchParams: Promise<{ lang?: string }> };
 
-export default async function Page({
-  searchParams,
-}: {
-  searchParams: Promise<{ lang?: string }>;
-}) {
+export async function generateMetadata({ searchParams }: Props): Promise<Metadata> {
+  const locale = museumLocale((await searchParams).lang);
+  return {
+    title: text(
+      locale,
+      'Istorijski atlas tramvaja i trolejbusa Beograda | Depo Dorćol',
+      'Interactive historical tram and trolleybus atlas | Depo Dorćol',
+      'Исторический атлас трамваев и троллейбусов Белграда | Депо Дорчол',
+    ),
+    description: text(
+      locale,
+      'Interaktivna istorijska mapa tramvajske i trolejbuske mreže Beograda kroz vreme.',
+      'An interactive history of Belgrade tram and trolleybus networks.',
+      'Интерактивная историческая карта трамвайной и троллейбусной сети Белграда.',
+    ),
+    metadataBase: new URL('https://depodorcol.rs'),
+    alternates: {
+      canonical: `/atlas?lang=${locale}`,
+      languages: { sr: '/atlas?lang=sr', en: '/atlas?lang=en', ru: '/atlas?lang=ru' },
+    },
+    robots: { index: false, follow: true }, // Research review is ongoing.
+  };
+}
+
+export default async function Page({ searchParams }: Props) {
   const locale = museumLocale((await searchParams).lang);
   const mapSrc = `/atlas/timeline.html?lang=${locale}`;
 
